@@ -1,0 +1,35 @@
+<main>
+  <h1>Catalogo de productos</h1>
+
+  <!-- Barra de busqueda -->
+  <div class="search-bar">
+    <input id="search-input" placeholder="Filtrar por nombre">
+    <button (click)="onSearch()">Buscar</button>
+  </div>
+
+  <!-- Listado de productos -->
+  @if(products().length === 0) {
+    <div class="search-bar">
+      <p>No hay productos disponibles con filtro aplicado</p>
+    </div>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Codigo</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(product of products(); track product.code){
+          <tr>
+            <td class="right">{{ product.code | number:'1.2-2' }}</td>
+            <td>{{ product.name }}</td>
+            <td class="right">{{ product.price | currency:'COP':'symbol-narrow' }}</td> <!-- pipes -->
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</main>
