@@ -1,14 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { ProductList } from './features/products/components/product-list/product-list';
-import { ProductDetails } from './features/products/components/product-details/product-details';
-import { WindowsService } from './shared/services/windows';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [ProductList, ProductDetails],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected windowService = inject(WindowsService);
 }
