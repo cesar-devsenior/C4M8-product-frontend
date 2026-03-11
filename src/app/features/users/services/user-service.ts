@@ -19,6 +19,48 @@ export class UserService {
       name: 'Jonathan Romero',
       email: 'jromero@email.com',
       active: true
+    },
+    {
+      username: 'cdiaz',
+      password: 'cdiaz123',
+      name: 'Cesar Diaz',
+      email: 'cdiaz@email.com',
+      active: true
+    },
+    {
+      username: 'jromero',
+      password: 'iromero123',
+      name: 'Jonathan Romero',
+      email: 'jromero@email.com',
+      active: true
+    },
+    {
+      username: 'cdiaz',
+      password: 'cdiaz123',
+      name: 'Cesar Diaz',
+      email: 'cdiaz@email.com',
+      active: true
+    },
+    {
+      username: 'jromero',
+      password: 'iromero123',
+      name: 'Jonathan Romero',
+      email: 'jromero@email.com',
+      active: true
+    },
+    {
+      username: 'cdiaz',
+      password: 'cdiaz123',
+      name: 'Cesar Diaz',
+      email: 'cdiaz@email.com',
+      active: true
+    },
+    {
+      username: 'jromero',
+      password: 'iromero123',
+      name: 'Jonathan Romero',
+      email: 'jromero@email.com',
+      active: true
     }
   ]);
 

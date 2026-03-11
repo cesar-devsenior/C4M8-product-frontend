@@ -23,7 +23,7 @@ export class ProductService {
             },
             {
                 code: 300001,
-                name: "Monitor",
+                name: "Monitor RX2 FHD",
                 price: 750000
             }];
     }
@@ -44,7 +44,6 @@ export class ProductService {
         // retornar el producto
         return item;
     }
-
 
     deleteProduct(code: number): void {
         this.products = this.products.filter(p => p.code !== code);
