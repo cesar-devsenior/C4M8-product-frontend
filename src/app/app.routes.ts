@@ -20,6 +20,10 @@ export const routes: Routes = [
         component: ProductCreate
     },
     {
+        path: 'products/edit/:code',
+        component: ProductCreate
+    },
+    {
         path: 'products/:code',
         component: ProductDetails
     },

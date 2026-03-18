@@ -21,42 +21,42 @@ export class UserService {
       active: true
     },
     {
-      username: 'cdiaz',
+      username: 'cdiaz2',
       password: 'cdiaz123',
       name: 'Cesar Diaz',
       email: 'cdiaz@email.com',
       active: true
     },
     {
-      username: 'jromero',
+      username: 'jromero2',
       password: 'iromero123',
       name: 'Jonathan Romero',
       email: 'jromero@email.com',
       active: true
     },
     {
-      username: 'cdiaz',
+      username: 'cdiaz3',
       password: 'cdiaz123',
       name: 'Cesar Diaz',
       email: 'cdiaz@email.com',
       active: true
     },
     {
-      username: 'jromero',
+      username: 'jromero3',
       password: 'iromero123',
       name: 'Jonathan Romero',
       email: 'jromero@email.com',
       active: true
     },
     {
-      username: 'cdiaz',
+      username: 'cdiaz4',
       password: 'cdiaz123',
       name: 'Cesar Diaz',
       email: 'cdiaz@email.com',
       active: true
     },
     {
-      username: 'jromero',
+      username: 'jromero4',
       password: 'iromero123',
       name: 'Jonathan Romero',
       email: 'jromero@email.com',
@@ -70,6 +70,10 @@ export class UserService {
 
   getByUsername(username: string) {
     return this.users().find(u => u.username === username);
+  }
+
+  delete(username: string): void {
+    this.users.update(uu => uu.filter(u => u.username !== username));
   }
 
 }

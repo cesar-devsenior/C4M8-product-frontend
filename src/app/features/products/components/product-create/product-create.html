@@ -1,19 +1,46 @@
 <main class="container">
-  <h2 class="mb-5">Nuevo producto</h2>
+  <h2 class="mb-5">{{ this.title() }} producto</h2>
   <form [formGroup]="productForm" (submit)="onSubmit()">
     <div class="row">
       <div class="col-4 mb-3">
         <label for="code" class="form-label">Código</label>
         <input id="code" formControlName="code" type="number" class="form-control">
+        @if(productForm.get("code")?.touched) {
+          <div class="form-text small">
+            @if (productForm.get("code")?.hasError("required")) {
+                El campo 'Código' es obligatorio
+            } @else if (productForm.get("code")?.hasError("min")) {
+                El código debe ser un valor entero positivo
+            }
+          </div>
+        }
       </div>
       <div class="col-8 mb-3">
         <label for="name" class="form-label">Nombre</label>
         <input id="name" formControlName="name" type="text" class="form-control">
+        @if(productForm.get("name")?.touched) {
+          <div class="form-text small">
+            @if (productForm.get("name")?.hasError("required")) {
+                El campo 'Nombre' es obligatorio
+            } @else if (productForm.get("name")?.hasError("minlength")) {
+                El nombre debe contener minimo 3 carácteres
+            }
+          </div>
+        }
       </div>
     </div>
     <div class="mb-3">
       <label for="price" class="form-label">Precio</label>
       <input id="price" formControlName="price" type="number" class="form-control">
+        @if(productForm.get("price")?.touched) {
+          <div class="form-text small">
+            @if (productForm.get("price")?.hasError("required")) {
+                El campo 'Precio' es obligatorio
+            } @else if (productForm.get("price")?.hasError("min")) {
+                El precio no puede estar por debajo de $ 100.
+            }
+          </div>
+        }
     </div>
     <div class="mb-3">
       <label for="description" class="form-label">Descripción</label>
@@ -22,13 +49,19 @@
     <div class="mb-3">
       <label for="image" class="form-label">URL imagen</label>
       <input id="image" formControlName="imageUrl" type="url" class="form-control">
+      @if(productForm.get("imageUrl")?.touched) {
+        <div class="form-text small">
+          @if (productForm.get("imageUrl")?.hasError("required")) {
+              El campo 'URL imagen' es obligatorio
+          }
+        </div>
+      }
     </div>
     <div class="row column-gap-4 mx-0">
-      <button type="submit" class="btn btn-primary col" 
-             [disabled]="productForm.invalid">
+      <button type="submit" class="btn btn-primary col" [disabled]="productForm.invalid">
         Enviar
       </button>
-      <button type="reset" class="btn btn-outline-secondary col">Cancelar</button>
+      <button class="btn btn-outline-secondary col" (click)="backToList()">Cancelar</button>
     </div>
   </form>
 </main>

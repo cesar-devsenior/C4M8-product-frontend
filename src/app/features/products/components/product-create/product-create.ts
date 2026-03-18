@@ -1,5 +1,8 @@
-import { Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, computed, inject, input, OnInit } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ProductService } from '../../services/product-service';
+import { Product } from '../../models/product';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-product-create',
@@ -7,19 +10,53 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
   templateUrl: './product-create.html',
   styleUrl: './product-create.css',
 })
-export class ProductCreate {
+export class ProductCreate implements OnInit {
+  private readonly router = inject(Router);
+  private readonly productService = inject(ProductService);
   private readonly formBuilder = inject(FormBuilder);
 
+  protected readonly code = input<string>();
+  protected readonly title = computed(() => this.code() ? 'Editar' : 'Nuevo');
+  private readonly codeInt = computed(() => Number.parseInt(this.code() ?? '0'));
+
   protected productForm = this.formBuilder.group({
-    code: [0, [Validators.required, Validators.min(0)]],
+    code: [0, [Validators.required, Validators.min(1)]],
     name: ['', [Validators.required, Validators.minLength(3)]],
     price: [0, [Validators.required, Validators.min(100)]],
-    description: '',
+    description: null as string | null,
     imageUrl: ['', [Validators.required]]
   });
 
+  ngOnInit(): void {
+    if (this.codeInt() !== 0) {
+      const item = this.productService.getProductByCode(this.codeInt());
+      if (item) {
+        this.productForm.patchValue({
+          code: item.code,
+          name: item.name,
+          price: item.price,
+          description: item.description,
+          imageUrl: item.imageUrl
+        });
+      }
+    }
+  }
 
   onSubmit() {
-    alert(JSON.stringify(this.productForm.value));
+    const product = this.productForm.value as Product;
+    if(this.codeInt() === 0) {
+      this.productService.createProduct(product);
+      alert("Se ha guardado el producto con éxito");
+    } else {
+      this.productService.updateProduct(this.codeInt(), product);
+      alert("Se ha actualizado el producto con éxito");
+    }
+
+    // cambiar a la ruta del listado de productos /products
+    this.backToList();
+  }
+
+  backToList(){
+    this.router.navigateByUrl("/products");
   }
 }

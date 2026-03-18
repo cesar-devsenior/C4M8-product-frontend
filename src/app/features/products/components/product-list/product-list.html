@@ -37,6 +37,7 @@
         <td class="text-end">{{ product.price | currency:'COP':'symbol-narrow' }}</td> <!-- pipes -->
         <td>
           <div class="row column-gap-2 px-2">
+            <button class="btn btn-info col" [routerLink]="['/products/edit', product.code]">Editar</button>
             <button class="btn btn-secondary col" [routerLink]="['/products', product.code]">Ver</button>
             <button class="btn btn-danger col" (click)="onDelete(product.code)">Eliminar</button>
           </div>
