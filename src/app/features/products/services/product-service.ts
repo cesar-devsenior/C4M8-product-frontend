@@ -1,5 +1,9 @@
 import { Injectable } from "@angular/core";
 import { Product } from "../models/product";
+import { StorageService } from "../../../shared/services/storage.service";
+import { delay, Observable, of } from "rxjs";
+
+// RXJS -> Reactive JavaScript
 
 @Injectable({
     providedIn: "root"
@@ -8,57 +12,67 @@ export class ProductService {
 
     private products: Product[];
 
-    constructor() {
-        this.products = [
-            {
-                code: 100001,
-                name: "Computador",
-                price: 2600000,
-                imageUrl: 'https://i5.walmartimages.com.mx/mg/gm/3pp/asr/abdf9b43-4a57-4e18-8627-9552e135d925.9f75fcaf168c32a34b27dd87d1b0e422.png'
-            },
-            {
-                code: 200001,
-                name: "Mouse",
-                price: 150000
-            },
-            {
-                code: 300001,
-                name: "Monitor RX2 FHD",
-                price: 750000
-            }];
+    constructor(private readonly storage: StorageService) {
+        this.products = storage.getProducts();
     }
 
-    getAllProducts(): Product[] {
-        return this.products;
+    getAllProducts(): Observable<Product[]> {
+        return of(this.products)
+            .pipe(
+                delay(3000)
+            );
     }
 
-    getProductByCode(code: number): Product | undefined {
-        return this.products
-            .find(p => p.code === code);
+    getProductByCode(code: number): Observable<Product | undefined> {
+        return of(this.products
+            .find(p => p.code === code))
+            .pipe(
+                delay(3000)
+            );
     }
 
-    createProduct(item: Product): Product {
+    createProduct(item: Product): Observable<Product> {
         // agregar el producto al final de la lista
+
         this.products = [...this.products, item];
+        this.saveAll();
 
         // retornar el producto
-        return item;
+        return of(item)
+            .pipe(
+                delay(3000)
+            );
     }
 
-    updateProduct(code: number, item: Product): Product | undefined {
-        const product = this.getProductByCode(code);
+    updateProduct(code: number, item: Product): Observable<Product | undefined> {
+        const product = this.products.find(p => p.code === code);
 
-        if(product) {
+        if (product) {
             product.name = item.name;
             product.description = item.description;
             product.price = item.price;
             product.imageUrl = item.imageUrl;
         }
 
-        return product;
+        this.saveAll();
+
+        return of(product)
+            .pipe(
+                delay(3000)
+            );
     }
 
-    deleteProduct(code: number): void {
+    deleteProduct(code: number): Observable<void> {
         this.products = this.products.filter(p => p.code !== code);
+        this.saveAll();
+
+        return of()
+            .pipe(
+                delay(3000)
+            );
+    }
+
+    private saveAll(): void {
+        this.storage.saveProducts(this.products);
     }
 }

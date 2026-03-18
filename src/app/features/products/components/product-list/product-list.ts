@@ -15,6 +15,7 @@ export class ProductList implements OnInit {
   private readonly productService = inject(ProductService);
   private readonly router = inject(Router);
 
+  protected readonly loading = signal(true);
   protected readonly searchText = signal('');
 
   private readonly allProducts = signal<Product[]>([]);
@@ -34,8 +35,22 @@ export class ProductList implements OnInit {
   }
 
   private loadProducts() {
-    const list = this.productService.getAllProducts();
-    this.allProducts.set(list);
+    this.loading.set(true);
+    this.productService.getAllProducts()
+      .subscribe({
+        next: (data) => {
+          this.loading.set(false);
+          this.allProducts.set(data);
+        },
+        error: (error) => {
+          this.loading.set(false);
+          console.error('Ocurrrio un error al listar los productos;', error);
+        }
+      });
+
+
+    // const list = this.productService.getAllProducts();
+    // this.allProducts.set(list);
   }
 
   // onSearch() {

@@ -58,10 +58,15 @@
       }
     </div>
     <div class="row column-gap-4 mx-0">
-      <button type="submit" class="btn btn-primary col" [disabled]="productForm.invalid">
-        Enviar
+      <button type="submit" class="btn btn-primary col" [disabled]="productForm.invalid || loading()">
+        @if(loading()) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          <span role="status">Cargando...</span>
+        } @else {
+          Enviar
+        }
       </button>
-      <button class="btn btn-outline-secondary col" (click)="backToList()">Cancelar</button>
+      <button class="btn btn-outline-secondary col" (click)="backToList()" [disabled]="loading()">Cancelar</button>
     </div>
   </form>
 </main>

@@ -1,68 +1,16 @@
 import { Injectable, signal } from '@angular/core';
 import { User } from '../models/user';
+import { StorageService } from '../../../shared/services/storage.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
-  private readonly users = signal<User[]>([
-    {
-      username: 'cdiaz',
-      password: 'cdiaz123',
-      name: 'Cesar Diaz',
-      email: 'cdiaz@email.com',
-      active: true
-    },
-    {
-      username: 'jromero',
-      password: 'iromero123',
-      name: 'Jonathan Romero',
-      email: 'jromero@email.com',
-      active: true
-    },
-    {
-      username: 'cdiaz2',
-      password: 'cdiaz123',
-      name: 'Cesar Diaz',
-      email: 'cdiaz@email.com',
-      active: true
-    },
-    {
-      username: 'jromero2',
-      password: 'iromero123',
-      name: 'Jonathan Romero',
-      email: 'jromero@email.com',
-      active: true
-    },
-    {
-      username: 'cdiaz3',
-      password: 'cdiaz123',
-      name: 'Cesar Diaz',
-      email: 'cdiaz@email.com',
-      active: true
-    },
-    {
-      username: 'jromero3',
-      password: 'iromero123',
-      name: 'Jonathan Romero',
-      email: 'jromero@email.com',
-      active: true
-    },
-    {
-      username: 'cdiaz4',
-      password: 'cdiaz123',
-      name: 'Cesar Diaz',
-      email: 'cdiaz@email.com',
-      active: true
-    },
-    {
-      username: 'jromero4',
-      password: 'iromero123',
-      name: 'Jonathan Romero',
-      email: 'jromero@email.com',
-      active: true
-    }
-  ]);
+  private readonly users = signal<User[]>([]);
+
+  constructor(private readonly storage: StorageService) {
+    this.users.set(storage.getUsers());
+  }
 
   getAll(): User[] {
     return this.users();
@@ -74,6 +22,11 @@ export class UserService {
 
   delete(username: string): void {
     this.users.update(uu => uu.filter(u => u.username !== username));
+    this.saveAll();
+  }
+
+  private saveAll() {
+    this.storage.saveUsers(this.users());
   }
 
 }

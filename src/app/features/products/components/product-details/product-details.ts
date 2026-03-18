@@ -13,14 +13,22 @@ import { Router, RouterLink } from '@angular/router';
 export class ProductDetails implements OnInit {
   private readonly productService = inject(ProductService);
   private readonly router = inject(Router);
-  
+
   protected readonly code = input<string>();
-  private readonly codeNumber = computed(() => Number.parseInt(this.code() ?? '0') );
+  private readonly codeNumber = computed(() => Number.parseInt(this.code() ?? '0'));
 
   protected readonly product = signal<Product | undefined>(undefined);
 
   ngOnInit(): void {
-    this.product.set(this.productService.getProductByCode(this.codeNumber()));
+    this.productService.getProductByCode(this.codeNumber())
+      .subscribe({
+        next: product => {
+          this.product.set(product);
+        },
+        error: error => {
+          console.error("Error al comsultar el item:", this.codeNumber());
+        }
+      });
   }
 
   onBack() {
